@@ -1,0 +1,17 @@
+django==5.1.4
+djangorestframework==3.15.2
+django-allauth==0.63.6
+langchain==0.3.12
+langchain-community==0.3.12
+langchain-huggingface==0.1.2
+langchain-text-splitters==0.3.3
+chromadb==1.4.0
+sentence-transformers==3.3.1
+huggingface-hub==0.27.0
+pandas==2.2.3
+python-dotenv==1.0.1
+djangorestframework-simplejwt==5.3.1
+requests==2.32.3
+playwright>=1.48.0
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
