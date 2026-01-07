@@ -86,7 +86,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "medai_chatbot.wsgi.application"
 
-
+APPEND_SLASH = False
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
@@ -142,14 +142,15 @@ ACCOUNT_EMAIL_VERIFICATION = 'none'  # We handle OTP separately
 LOGIN_REDIRECT_URL = '/'
 
 # Email config (for OTP)
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'  # Change to smtp for prod
+# In settings.py (replace the EMAIL_BACKEND line)
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'  # Real SMTP (not console!)
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
+EMAIL_USE_SSL = False  # Use TLS for port 587
 EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
 EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
-
-# Social login
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'pritomsarker406@gmail.com')# Social login
 SOCIALACCOUNT_PROVIDERS = {
     'google': {
         'APP': {
